@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rojas Technical Innovations — Premier Technology &amp; Cybersecurity</title>
+  <meta name="description" content="Premier technology consulting, custom web development, and CMMC Level 2 cybersecurity services. Exceptional quality. Uncompromising innovation." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-blur"></div>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">RTI</div>
+      <div class="nav-logo-text">
+        <span class="name">Rojas Technical Innovations</span>
+        <span class="tagline">Premier · Quality · Innovation</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn-theme" id="themeToggle" title="Toggle theme"><i class="fas fa-moon"></i></button>
+      <a href="contact.html" class="btn-nav-cta">Start a Project</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn btn-primary" style="margin-top:12px;justify-content:center">Start a Project</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-inner">
+    <!-- Left: Content -->
+    <div>
+      <div class="hero-pre">
+        <div class="dot"></div>
+        Available for New Projects
+      </div>
+
+      <h1>
+        <span class="text-gradient">Building the Future</span><br>
+        <span style="color:var(--text-1)">of Technology</span><br>
+        <span class="hero-typed-wrap"><span id="heroTyped"></span></span>
+      </h1>
+
+      <p class="hero-lead">
+        Expert web development, enterprise automation, and battle-tested CMMC cybersecurity consulting — delivered with precision, owned end-to-end by a certified technology professional who has done it all firsthand.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="contact.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-rocket"></i> Start a Project
+        </a>
+        <a href="services.html" class="btn btn-ghost btn-lg">
+          <i class="fas fa-layer-group"></i> Explore Services
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="num"><span data-count="10" data-suffix="+">10+</span></span>
+          <span class="label">Yrs Experience</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num" style="color:var(--gold)">CMMC</span>
+          <span class="label">Level 2 Certified</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num"><span data-count="6" data-suffix="+">6+</span></span>
+          <span class="label">Technologies</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num"><span data-count="100" data-suffix="%">100%</span></span>
+          <span class="label">Commitment</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Visual -->
+    <div class="hero-visual">
+      <div class="hero-device">
+        <!-- Floating badges -->
+        <div class="hero-float hero-float-1">
+          <div class="float-label">Certification</div>
+          <div class="float-value"><span class="float-icon">🏅</span> CMMC Level 2</div>
+          <div class="float-status"><span class="dot-green"></span> Certified &amp; Active</div>
+        </div>
+        <div class="hero-float hero-float-2">
+          <div class="float-label">Specialty</div>
+          <div class="float-value"><span class="float-icon">⚡</span> Full-Stack Dev</div>
+        </div>
+        <div class="hero-float hero-float-3">
+          <div class="float-label">Response</div>
+          <div class="float-value" style="color:var(--green)"><i class="fas fa-circle" style="font-size:8px"></i> &lt; 24hrs</div>
+        </div>
+
+        <!-- Code screen -->
+        <div class="hero-screen" data-tilt>
+          <div class="screen-header">
+            <div class="screen-dots">
+              <div class="screen-dot"></div>
+              <div class="screen-dot"></div>
+              <div class="screen-dot"></div>
+            </div>
+            <span class="screen-title">rti_expertise.php</span>
+          </div>
+
+          <div class="code-block">
+            <div class="code-line"><span class="c-purple">class</span> <span class="c-blue">RojasExpert</span> <span class="c-dim">{</span></div>
+            <div class="code-line" style="padding-left:16px"><span class="c-gold">$skills</span> <span class="c-dim">= [</span></div>
+            <div class="code-line" style="padding-left:24px"><span class="c-green">'PHP'</span><span class="c-dim">,</span> <span class="c-green">'JavaScript'</span><span class="c-dim">,</span></div>
+            <div class="code-line" style="padding-left:24px"><span class="c-green">'Python'</span><span class="c-dim">,</span> <span class="c-green">'PowerShell'</span><span class="c-dim">,</span></div>
+            <div class="code-line" style="padding-left:24px"><span class="c-green">'HTML/CSS'</span><span class="c-dim">,</span> <span class="c-green">'CMMC'</span></div>
+            <div class="code-line" style="padding-left:16px"><span class="c-dim">];</span></div>
+            <div class="code-line" style="padding-left:16px"><span class="c-purple">public function</span> <span class="c-cyan">deliver</span><span class="c-dim">() {</span></div>
+            <div class="code-line" style="padding-left:24px"><span class="c-purple">return</span> <span class="c-green">'Excellence'</span><span class="c-dim">;</span></div>
+            <div class="code-line" style="padding-left:16px"><span class="c-dim">}</span></div>
+            <div class="code-line"><span class="c-dim">}</span></div>
+          </div>
+
+          <div class="screen-metric">
+            <span class="metric-label">CMMC Compliance</span>
+            <div>
+              <div class="metric-bar"><div class="metric-bar-fill" style="width:100%"></div></div>
+            </div>
+            <span class="metric-value"><i class="fas fa-check"></i> 100%</span>
+          </div>
+          <div class="screen-metric">
+            <span class="metric-label">Code Quality</span>
+            <div>
+              <div class="metric-bar"><div class="metric-bar-fill" style="width:95%"></div></div>
+            </div>
+            <span class="metric-value"><i class="fas fa-arrow-up"></i> A+</span>
+          </div>
+          <div class="screen-metric">
+            <span class="metric-label">Security Score</span>
+            <div>
+              <div class="metric-bar"><div class="metric-bar-fill" style="width:98%"></div></div>
+            </div>
+            <span class="metric-value"><i class="fas fa-shield-halved"></i> 98/100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST BAR ═══ -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <span class="trust-label">Trusted Expertise In</span>
+    <div class="trust-items">
+      <div class="trust-item"><i class="fab fa-php"></i> PHP Development</div>
+      <div class="trust-item"><i class="fab fa-js"></i> JavaScript</div>
+      <div class="trust-item"><i class="fab fa-python"></i> Python</div>
+      <div class="trust-item"><i class="fas fa-terminal"></i> PowerShell</div>
+      <div class="trust-item"><i class="fas fa-shield-halved"></i> CMMC Level 2</div>
+      <div class="trust-item"><i class="fas fa-lock"></i> Cybersecurity</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CMMC ACHIEVEMENT ═══ -->
+<div class="cmmc-achievement" style="background:var(--ink-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="cmmc-achievement-inner">
+    <div class="cmmc-badge-ring">
+      <div class="cmmc-badge-ring-inner"><i class="fas fa-shield-halved"></i></div>
+    </div>
+    <div class="cmmc-main-text" style="flex:1">
+      <h2>🏅 CMMC Level 2 — Certified &amp; Proven</h2>
+      <p>Jessica Rojas served as the <strong>primary owner and driving force</strong> behind her organization's complete CMMC Level 2 certification — personally executing every phase from initial gap assessment through policy development, technical controls implementation, evidence collection, and final third-party assessment. This isn't a credential from a course. It's the result of delivering a real certification that passed.</p>
+    </div>
+    <div class="cmmc-stats-row">
+      <div class="cmmc-stat-pill"><span class="n">L2</span><span class="l">CMMC</span></div>
+      <div class="cmmc-stat-pill"><span class="n">110</span><span class="l">Controls</span></div>
+      <div class="cmmc-stat-pill"><span class="n">1st</span><span class="l">Attempt</span></div>
+      <a href="services.html#cmmc" class="btn btn-gold btn-sm"><i class="fas fa-arrow-right"></i> Consult Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="section" style="background:var(--ink-2)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:64px">
+      <div class="eyebrow" style="justify-content:center">What I Build &amp; Deliver</div>
+      <h2 class="display-md fade-up">Services Engineered for <span class="text-gradient">Excellence</span></h2>
+      <p class="lead fade-up delay-1" style="max-width:600px;margin:16px auto 0">From ground-up web applications to navigating the most demanding cybersecurity frameworks — every engagement is handled with the rigor of someone who has done it at the highest level.</p>
+    </div>
+
+    <!-- Featured 2-up -->
+    <div class="grid-2" style="margin-bottom:24px">
+      <div class="service-card service-card-featured card-glow-wrap fade-up" data-tilt>
+        <div class="service-card-top-line"></div>
+        <div class="card-glow"></div>
+        <div style="margin-bottom:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+          <div class="icon-box icon-box-grad"><i class="fas fa-globe"></i></div>
+          <span class="badge badge-blue">Most Requested</span>
+        </div>
+        <h3 class="display-sm" style="margin-bottom:12px">Website &amp; Web App Development</h3>
+        <p class="body-lg" style="margin-bottom:20px">Custom-engineered websites and applications built with PHP, JavaScript, HTML, and CSS. High-performance, production-grade code — zero bloat, zero templates. From marketing sites to complex portals and e-commerce platforms.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px">
+          <span class="badge badge-blue">PHP</span>
+          <span class="badge badge-cyan">JavaScript</span>
+          <span class="badge badge-blue">HTML5/CSS3</span>
+          <span class="badge badge-cyan">MySQL</span>
+          <span class="badge badge-blue">REST APIs</span>
+        </div>
+        <a href="services.html" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Explore Web Services</a>
+      </div>
+
+      <div class="service-card service-card-featured service-card-gold card-glow-wrap fade-up delay-1" data-tilt>
+        <div class="service-card-top-line"></div>
+        <div class="card-glow" style="background:radial-gradient(circle,var(--gold-glow) 0%,transparent 70%)"></div>
+        <div style="margin-bottom:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+          <div class="icon-box icon-box-gold-grad"><i class="fas fa-shield-halved"></i></div>
+          <span class="badge badge-gold">Certified Expertise</span>
+        </div>
+        <h3 class="display-sm" style="margin-bottom:12px">CMMC Level 2 Consulting</h3>
+        <p class="body-lg" style="margin-bottom:20px">Real guidance from someone who has lived the process. Jessica was the primary owner of a complete CMMC Level 2 certification — not a bystander, not a coordinator. The architect and executor of every phase, delivering a first-attempt pass.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px">
+          <span class="badge badge-gold">Gap Assessment</span>
+          <span class="badge badge-gold">NIST 800-171</span>
+          <span class="badge badge-gold">SSP Development</span>
+          <span class="badge badge-gold">Audit Prep</span>
+        </div>
+        <a href="services.html#cmmc" class="btn btn-gold"><i class="fas fa-shield-halved"></i> CMMC Consulting</a>
+      </div>
+    </div>
+
+    <!-- 4-up secondary -->
+    <div class="grid-4">
+      <div class="card fade-up" data-tilt>
+        <div class="card-glow"></div>
+        <div class="icon-box icon-box-cyan" style="margin-bottom:18px"><i class="fab fa-python"></i></div>
+        <h3 style="font-size:16px;margin-bottom:8px">Python &amp; Automation</h3>
+        <p class="body-sm">Custom scripts, data pipelines, API integrations, and workflow automation that eliminate repetitive manual work.</p>
+      </div>
+      <div class="card fade-up delay-1" data-tilt>
+        <div class="card-glow"></div>
+        <div class="icon-box icon-box-violet" style="margin-bottom:18px"><i class="fas fa-terminal"></i></div>
+        <h3 style="font-size:16px;margin-bottom:8px">PowerShell Automation</h3>
+        <p class="body-sm">Enterprise-grade Windows scripting for Active Directory, M365, server configuration, and compliance reporting.</p>
+      </div>
+      <div class="card fade-up delay-2" data-tilt>
+        <div class="card-glow"></div>
+        <div class="icon-box icon-box-blue" style="margin-bottom:18px"><i class="fas fa-lock"></i></div>
+        <h3 style="font-size:16px;margin-bottom:8px">Cybersecurity Management</h3>
+        <p class="body-sm">Risk assessments, security policy development, incident response planning, and compliance framework alignment.</p>
+      </div>
+      <div class="card fade-up delay-3" data-tilt>
+        <div class="card-glow"></div>
+        <div class="icon-box icon-box-green" style="margin-bottom:18px"><i class="fas fa-laptop-code"></i></div>
+        <h3 style="font-size:16px;margin-bottom:8px">IT Consulting</h3>
+        <p class="body-sm">Strategic technology advisory, infrastructure planning, vendor evaluation, and digital transformation guidance.</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-48">
+      <a href="services.html" class="btn btn-ghost btn-lg">
+        <i class="fas fa-layer-group"></i> View All Services
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT TEASER ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="gap:80px;align-items:center">
+      <!-- Left: Content -->
+      <div>
+        <div class="eyebrow">The Expert Behind RTI</div>
+        <h2 class="display-md fade-up">Built on <span class="text-gradient">Real Experience.</span><br>Not Theory.</h2>
+        <div style="margin-top:24px;display:flex;flex-direction:column;gap:20px">
+          <p class="body-lg fade-up delay-1">Jessica Rojas is a technology professional with 10+ years spanning full-stack development, enterprise scripting, and cybersecurity leadership. What separates RTI from generic consultants is simple: every service offered is grounded in firsthand, production-level experience.</p>
+          <p class="body-lg fade-up delay-2">As a cybersecurity manager who personally owned and drove a complete CMMC Level 2 certification — handling everything from gap assessment to policy creation to final audit — Jessica brings a depth of knowledge that no certification course can replicate.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px" class="fade-up delay-2">
+          <span style="display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-full);font-size:13px;color:var(--text-2)"><i class="fab fa-php" style="color:var(--blue)"></i> PHP</span>
+          <span style="display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-full);font-size:13px;color:var(--text-2)"><i class="fab fa-js" style="color:#f7df1e"></i> JavaScript</span>
+          <span style="display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-full);font-size:13px;color:var(--text-2)"><i class="fab fa-python" style="color:#3776ab"></i> Python</span>
+          <span style="display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-full);font-size:13px;color:var(--text-2)"><i class="fas fa-terminal" style="color:var(--cyan)"></i> PowerShell</span>
+          <span style="display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-full);font-size:13px;color:var(--text-2)"><i class="fas fa-shield-halved" style="color:var(--gold)"></i> CMMC L2</span>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:32px" class="fade-up delay-3">
+          <a href="about.html" class="btn btn-primary"><i class="fas fa-user"></i> Meet Jessica</a>
+          <a href="contact.html" class="btn btn-ghost"><i class="fas fa-calendar"></i> Book a Call</a>
+        </div>
+      </div>
+
+      <!-- Right: Stats Panel -->
+      <div class="fade-up delay-2">
+        <div class="card-premium" style="padding:40px;border-radius:var(--r-xl)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px">
+            <div style="text-align:center;padding:24px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-lg)">
+              <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--blue);line-height:1" data-count="10" data-suffix="+">10+</div>
+              <div style="font-size:12px;color:var(--text-3);margin-top:6px;font-family:'Space Mono',monospace">Years Experience</div>
+            </div>
+            <div style="text-align:center;padding:24px;background:rgba(255,184,0,0.06);border:1px solid rgba(255,184,0,0.2);border-radius:var(--r-lg)">
+              <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--gold);line-height:1">L2</div>
+              <div style="font-size:12px;color:var(--text-3);margin-top:6px;font-family:'Space Mono',monospace">CMMC Certified</div>
+            </div>
+            <div style="text-align:center;padding:24px;background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.15);border-radius:var(--r-lg)">
+              <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--cyan);line-height:1" data-count="6" data-suffix="+">6+</div>
+              <div style="font-size:12px;color:var(--text-3);margin-top:6px;font-family:'Space Mono',monospace">Technologies</div>
+            </div>
+            <div style="text-align:center;padding:24px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);border-radius:var(--r-lg)">
+              <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--green);line-height:1">1st</div>
+              <div style="font-size:12px;color:var(--text-3);margin-top:6px;font-family:'Space Mono',monospace">Attempt Pass</div>
+            </div>
+          </div>
+          <div style="padding:20px;background:rgba(255,184,0,0.05);border:1px solid rgba(255,184,0,0.2);border-radius:var(--r-md)">
+            <div style="display:flex;align-items:center;gap:12px">
+              <i class="fas fa-quote-left" style="color:var(--gold);font-size:20px"></i>
+              <p style="font-size:14px;color:var(--text-2);font-style:italic;line-height:1.6">"I was the primary owner of every phase — from the first gap assessment to the final certification. That's the experience I bring to your organization."</p>
+            </div>
+            <div style="text-align:right;margin-top:8px;font-size:12px;color:var(--text-3);font-family:'Space Mono',monospace">— Jessica Rojas, CMMC Level 2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY RTI ═══ -->
+<section class="section" style="background:var(--ink-2)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:64px">
+      <div class="eyebrow" style="justify-content:center">The RTI Difference</div>
+      <h2 class="display-md fade-up">Why Clients Choose <span class="text-gradient">Premier Expertise</span></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="feature-card fade-up">
+        <div class="icon-box icon-box-blue" style="flex-shrink:0"><i class="fas fa-fingerprint"></i></div>
+        <div class="feature-text">
+          <h3>Firsthand, Not Secondhand</h3>
+          <p>Every capability offered — from PHP development to CMMC compliance — comes from years of hands-on production experience. No theory. No delegation. Direct expertise applied to your challenge.</p>
+        </div>
+      </div>
+      <div class="feature-card fade-up delay-1">
+        <div class="icon-box icon-box-gold" style="flex-shrink:0"><i class="fas fa-certificate"></i></div>
+        <div class="feature-text">
+          <h3>Certified &amp; Verified</h3>
+          <p>As the cybersecurity manager who personally drove a successful CMMC Level 2 certification from start to finish — I deliver compliance expertise that's been stress-tested in the real world.</p>
+        </div>
+      </div>
+      <div class="feature-card fade-up delay-2">
+        <div class="icon-box icon-box-cyan" style="flex-shrink:0"><i class="fas fa-handshake"></i></div>
+        <div class="feature-text">
+          <h3>Direct Access, Always</h3>
+          <p>You work with me — not an account manager or junior associate. I own every engagement from discovery through delivery. Your project gets the senior attention it deserves.</p>
+        </div>
+      </div>
+      <div class="feature-card fade-up delay-3">
+        <div class="icon-box icon-box-violet" style="flex-shrink:0"><i class="fas fa-bolt"></i></div>
+        <div class="feature-text">
+          <h3>Full-Stack Capability</h3>
+          <p>Frontend design, backend engineering, automation scripting, and security architecture — I cover the complete technology stack so your project never hits a capability wall.</p>
+        </div>
+      </div>
+      <div class="feature-card fade-up delay-1">
+        <div class="icon-box icon-box-green" style="flex-shrink:0"><i class="fas fa-chart-line"></i></div>
+        <div class="feature-text">
+          <h3>Results You Can Measure</h3>
+          <p>Faster websites, passing CMMC audits, automated workflows, secure systems. My deliverables are tangible outcomes — not vague "progress" or process-heavy reports.</p>
+        </div>
+      </div>
+      <div class="feature-card fade-up delay-2">
+        <div class="icon-box icon-box-blue" style="flex-shrink:0"><i class="fas fa-unlock"></i></div>
+        <div class="feature-text">
+          <h3>You Own Everything</h3>
+          <p>Clean, documented deliverables — code, policies, documentation — with full ownership transferred to you. No proprietary lock-in, no recurring dependencies on a vendor relationship.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:64px">
+      <div class="eyebrow" style="justify-content:center">Client Results</div>
+      <h2 class="display-md fade-up">The Work <span class="text-gradient">Speaks for Itself</span></h2>
+    </div>
+    <div class="grid-3">
+      <div class="testimonial fade-up">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Jessica guided us through the entire CMMC certification process with confidence and clarity. Her firsthand experience was evident at every step. We passed our Level 2 assessment on the first attempt — something many contractors fail to do."</blockquote>
+        <div class="t-author">
+          <div class="t-avatar">MT</div>
+          <div class="t-info">
+            <strong>Michael Torres</strong>
+            <span>CEO, Defense Systems Contractor</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial fade-up delay-1">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The custom PHP application Jessica built for us is exactly what we needed — fast, secure, and maintainable. The code quality was exceptional and the communication throughout was outstanding. Far exceeded our expectations."</blockquote>
+        <div class="t-author">
+          <div class="t-avatar">SC</div>
+          <div class="t-info">
+            <strong>Sarah Chen</strong>
+            <span>Operations Director, TechCorp</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial fade-up delay-2">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Our IT team was spending 20+ hours per week on repetitive tasks. Jessica's PowerShell automation solution cut that to under 2 hours. The ROI was immediate and substantial. Best technology investment we've made."</blockquote>
+        <div class="t-author">
+          <div class="t-avatar">RD</div>
+          <div class="t-info">
+            <strong>Robert Diaz</strong>
+            <span>IT Director, Regional Health Network</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS OVERVIEW ═══ -->
+<section class="section-sm" style="background:var(--ink-2)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:40px">
+      <div class="eyebrow" style="justify-content:center">How It Works</div>
+      <h2 class="display-sm fade-up" style="margin-bottom:8px">Simple. Transparent. <span class="text-gradient">Effective.</span></h2>
+    </div>
+    <div class="grid-4">
+      <div style="text-align:center;padding:28px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-lg)" class="fade-up">
+        <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--blue);letter-spacing:2px;margin-bottom:12px">STEP 01</div>
+        <div class="icon-box icon-box-blue" style="margin:0 auto 14px"><i class="fas fa-comments"></i></div>
+        <h3 style="font-size:15px;margin-bottom:6px">Discovery</h3>
+        <p class="body-sm">Free 30-min consultation to understand your goals, scope, and timeline.</p>
+      </div>
+      <div style="text-align:center;padding:28px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-lg)" class="fade-up delay-1">
+        <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--cyan);letter-spacing:2px;margin-bottom:12px">STEP 02</div>
+        <div class="icon-box icon-box-cyan" style="margin:0 auto 14px"><i class="fas fa-file-contract"></i></div>
+        <h3 style="font-size:15px;margin-bottom:6px">Proposal</h3>
+        <p class="body-sm">Clear scope, timeline, and transparent fixed pricing — no hidden costs.</p>
+      </div>
+      <div style="text-align:center;padding:28px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-lg)" class="fade-up delay-2">
+        <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--violet);letter-spacing:2px;margin-bottom:12px">STEP 03</div>
+        <div class="icon-box icon-box-violet" style="margin:0 auto 14px"><i class="fas fa-code"></i></div>
+        <h3 style="font-size:15px;margin-bottom:6px">Execution</h3>
+        <p class="body-sm">Hands-on delivery with regular updates and full transparency throughout.</p>
+      </div>
+      <div style="text-align:center;padding:28px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-lg)" class="fade-up delay-3">
+        <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--green);letter-spacing:2px;margin-bottom:12px">STEP 04</div>
+        <div class="icon-box icon-box-green" style="margin:0 auto 14px"><i class="fas fa-rocket"></i></div>
+        <h3 style="font-size:15px;margin-bottom:6px">Delivery</h3>
+        <p class="body-sm">Clean handoff with full documentation and ongoing support available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="cta-glow-1"></div>
+  <div class="cta-glow-2"></div>
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2)">Ready to Elevate Your Technology?</div>
+    <h2>Let's Build Something <br>Extraordinary Together</h2>
+    <p>Whether you need a world-class website, CMMC compliance guidance, or enterprise automation — let's start with a conversation. Free initial consultation, always.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="contact.html" class="btn btn-white btn-xl">
+        <i class="fas fa-calendar-check"></i> Schedule Free Consultation
+      </a>
+      <a href="services.html" class="btn btn-lg" style="background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid rgba(255,255,255,0.4);backdrop-filter:blur(8px)">
+        <i class="fas fa-layer-group"></i> Browse Services
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">RTI</div>
+        <div class="nav-logo-text">
+          <span class="name">Rojas Technical Innovations</span>
+          <span class="tagline">Premier · Quality · Innovation</span>
+        </div>
+      </a>
+      <p class="footer-desc">Premier technology consulting, custom web development, and CMMC cybersecurity services. Uncompromising quality. Real-world expertise. Delivered by a professional who has done it at the highest level.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" title="X/Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="mailto:contact@rojastechinnov.com" class="social-btn" title="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <div class="footer-col-links">
+        <a href="services.html">Web Development</a>
+        <a href="services.html#cmmc">CMMC Consulting</a>
+        <a href="services.html">Python Automation</a>
+        <a href="services.html">PowerShell Scripts</a>
+        <a href="services.html">Cybersecurity</a>
+        <a href="services.html">IT Consulting</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-col-links">
+        <a href="about.html">About Jessica</a>
+        <a href="about.html#certifications">Certifications</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html#booking">Book a Consultation</a>
+        <a href="admin.html">Admin Portal</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-col-links">
+        <a href="mailto:contact@rojastechinnov.com"><i class="fas fa-envelope" style="color:var(--cyan);width:14px"></i> contact@rojastechinnov.com</a>
+        <a href="tel:+15550000000"><i class="fas fa-phone" style="color:var(--cyan);width:14px"></i> (555) 000-0000</a>
+        <a href="#"><i class="fas fa-map-marker-alt" style="color:var(--cyan);width:14px"></i> Nationwide — Remote</a>
+        <a href="contact.html"><i class="fas fa-clock" style="color:var(--cyan);width:14px"></i> Response &lt; 24 hrs</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Rojas Technical Innovations. All rights reserved.</p>
+    <p>Engineered with <span>precision</span> for innovation</p>
+  </div>
+</footer>
+
+<script src="js/animations.js"></script>
+</body>
+</html>

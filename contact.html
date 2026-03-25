@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Book — Rojas Technical Innovations</title>
+  <meta name="description" content="Contact Jessica Rojas or book a free consultation for web development, CMMC cybersecurity, Python, PowerShell, or IT consulting." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-blur"></div>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">RTI</div>
+      <div class="nav-logo-text">
+        <span class="name">Rojas Technical Innovations</span>
+        <span class="tagline">Premier · Quality · Innovation</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn-theme" id="themeToggle"><i class="fas fa-moon"></i></button>
+      <a href="contact.html" class="btn-nav-cta">Start a Project</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="services.html">Services</a>
+  <a href="about.html">About</a><a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn btn-primary" style="margin-top:12px;justify-content:center">Start a Project</a>
+</div>
+
+<div class="page-hero">
+  <div class="eyebrow" style="justify-content:center">Let's Connect</div>
+  <h1 class="fade-up">Contact &amp; <span class="text-gradient">Book a Consultation</span></h1>
+  <p class="lead fade-up delay-1" style="margin-top:16px">Every engagement starts with a conversation. Reach out via the form, or book a free 30-minute discovery call directly below.</p>
+</div>
+
+<!-- CONTACT + FORM -->
+<section class="section" style="background:var(--ink-2)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:start">
+
+      <!-- Info -->
+      <div class="fade-in">
+        <div class="eyebrow">Get In Touch</div>
+        <h2 class="display-sm" style="margin-bottom:16px">Start a <span class="text-gradient">Project Today</span></h2>
+        <p class="body-lg" style="margin-bottom:32px">Whether you have a defined project or just want to explore what's possible — I'm happy to connect. Initial consultations are always free and there's never any pressure to commit.</p>
+
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
+          <div class="contact-info-item">
+            <div class="contact-info-icon icon-box-blue"><i class="fas fa-envelope"></i></div>
+            <div class="contact-info-text"><strong>Email</strong><span>contact@rojastechinnov.com</span></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon icon-box-cyan"><i class="fas fa-phone"></i></div>
+            <div class="contact-info-text"><strong>Phone</strong><span>(555) 000-0000</span></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon icon-box-green"><i class="fas fa-clock"></i></div>
+            <div class="contact-info-text"><strong>Response Time</strong><span>Within 24 hours, Mon–Fri</span></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon icon-box-violet"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-info-text"><strong>Availability</strong><span>Nationwide — Remote &amp; On-site</span></div>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,184,0,0.05);border:1px solid var(--border-gold);border-radius:var(--r-lg);padding:22px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <i class="fas fa-shield-halved" style="color:var(--gold);font-size:20px"></i>
+            <strong style="font-family:'Syne',sans-serif;font-size:15px">CMMC Inquiries Welcome</strong>
+          </div>
+          <p class="body-sm">Defense contractors seeking CMMC Level 2 guidance: I've personally completed the full certification. Select "CMMC" in the form to flag your inquiry.</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="fade-up delay-1">
+        <div class="contact-card">
+          <h2 style="font-size:22px;margin-bottom:6px">Send a Message</h2>
+          <p class="body-sm" style="margin-bottom:28px">I read every message personally and respond within 24 hours.</p>
+
+          <div id="contactSuccess" class="success-msg">
+            <i class="fas fa-check-circle"></i>
+            <h3>Message Sent!</h3>
+            <p>Thank you — I'll be in touch within 24 hours.</p>
+            <a href="index.html" class="btn btn-primary" style="margin-top:24px"><i class="fas fa-home"></i> Back to Home</a>
+          </div>
+
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group"><label>Full Name *</label><input type="text" name="name" placeholder="Your full name" required /></div>
+              <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="you@company.com" required /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Phone Number</label><input type="tel" name="phone" placeholder="(555) 000-0000" /></div>
+              <div class="form-group">
+                <label>Service Interested In *</label>
+                <select id="service" name="service" required>
+                  <option value="">Select a service...</option>
+                  <option value="Web &amp; Application Development">Website / Web App Development</option>
+                  <option value="CMMC Level 2 Consulting">CMMC Level 2 Consulting &amp; Compliance</option>
+                  <option value="Python &amp; Automation">Python Development &amp; Automation</option>
+                  <option value="PowerShell Scripting">PowerShell Scripting &amp; Windows Automation</option>
+                  <option value="Cybersecurity Assessment">Cybersecurity Management &amp; Assessment</option>
+                  <option value="IT Consulting">General IT &amp; Technology Consulting</option>
+                  <option value="Other / Not Sure">Other / Not Sure Yet</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label>Subject *</label><input type="text" name="subject" placeholder="Brief description of your project or question" required /></div>
+            <div class="form-group"><label>Message *</label><textarea name="message" placeholder="Tell me about your project, goals, timeline, or any questions..." required></textarea></div>
+            <button type="submit" class="btn btn-primary w-full" style="justify-content:center">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+            <p style="font-size:11px;color:var(--text-3);margin-top:12px;text-align:center;font-family:'Space Mono',monospace">
+              <i class="fas fa-lock" style="margin-right:4px"></i> Your information is never shared or sold.
+            </p>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING SCHEDULER -->
+<section class="section" id="booking">
+  <div class="container container-sm">
+    <div class="text-center" style="margin-bottom:48px">
+      <div class="eyebrow" style="justify-content:center">Free Consultation</div>
+      <h2 class="display-md fade-up">Book a <span class="text-gradient">Discovery Call</span></h2>
+      <p class="lead fade-up delay-1" style="margin-top:16px;max-width:540px;margin-left:auto;margin-right:auto">30 minutes. Free. No commitment required. Just a candid conversation about your project and how I can help.</p>
+    </div>
+
+    <div class="contact-card fade-up delay-1">
+      <div id="bookingSuccess" class="success-msg">
+        <i class="fas fa-calendar-check"></i>
+        <h3>Consultation Requested!</h3>
+        <p>I'll review your request and confirm your time slot within 24 hours.</p>
+        <a href="index.html" class="btn btn-primary" style="margin-top:24px"><i class="fas fa-home"></i> Back to Home</a>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input type="text" name="bookingName" placeholder="Your full name" required /></div>
+          <div class="form-group"><label>Email Address *</label><input type="email" name="bookingEmail" placeholder="you@company.com" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone Number</label><input type="tel" name="bookingPhone" placeholder="(555) 000-0000" /></div>
+          <div class="form-group">
+            <label>Consultation Type *</label>
+            <select name="consultationType" required>
+              <option value="">Select type...</option>
+              <option value="General Discovery Call">General Discovery Call (Free · 30 min)</option>
+              <option value="Web Development Consultation">Web Development Project (Free · 30 min)</option>
+              <option value="CMMC Readiness Discussion">CMMC Readiness Discussion (Free · 30 min)</option>
+              <option value="Cybersecurity Assessment Intro">Cybersecurity Assessment Intro (Free · 30 min)</option>
+              <option value="Python / PowerShell Scope">Python / PowerShell Scope Call (Free · 30 min)</option>
+              <option value="Technical Deep Dive">Technical Deep Dive (Paid · 60 min)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date *</label>
+          <input type="date" id="bookingDate" required />
+        </div>
+        <div class="form-group">
+          <label>Preferred Time Slot</label>
+          <div class="time-slots">
+            <div class="time-slot" data-time="9:00 AM">9:00 AM</div>
+            <div class="time-slot" data-time="9:30 AM">9:30 AM</div>
+            <div class="time-slot" data-time="10:00 AM">10:00 AM</div>
+            <div class="time-slot" data-time="10:30 AM">10:30 AM</div>
+            <div class="time-slot" data-time="11:00 AM">11:00 AM</div>
+            <div class="time-slot" data-time="11:30 AM">11:30 AM</div>
+            <div class="time-slot unavailable" data-time="12:00 PM">12:00 PM</div>
+            <div class="time-slot unavailable" data-time="12:30 PM">12:30 PM</div>
+            <div class="time-slot" data-time="1:00 PM">1:00 PM</div>
+            <div class="time-slot" data-time="1:30 PM">1:30 PM</div>
+            <div class="time-slot" data-time="2:00 PM">2:00 PM</div>
+            <div class="time-slot" data-time="2:30 PM">2:30 PM</div>
+            <div class="time-slot" data-time="3:00 PM">3:00 PM</div>
+            <div class="time-slot" data-time="3:30 PM">3:30 PM</div>
+            <div class="time-slot" data-time="4:00 PM">4:00 PM</div>
+            <div class="time-slot" data-time="4:30 PM">4:30 PM</div>
+          </div>
+          <input type="hidden" id="selectedTime" name="selectedTime" />
+          <p style="font-size:11px;color:var(--text-3);margin-top:6px;font-family:'Space Mono',monospace"><i class="fas fa-info-circle" style="margin-right:4px"></i>All times Eastern. Grayed = unavailable.</p>
+        </div>
+        <div class="form-group">
+          <label>Notes / Agenda (optional)</label>
+          <textarea name="bookingNotes" placeholder="Briefly describe what you'd like to discuss, any background context, or questions you have..." style="min-height:90px"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-full" style="justify-content:center">
+          <i class="fas fa-calendar-check"></i> Request Consultation Slot
+        </button>
+        <p style="font-size:11px;color:var(--text-3);margin-top:12px;text-align:center;font-family:'Space Mono',monospace">I'll confirm your slot via email within 24 hours. No payment for free consultations.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:var(--ink-2)">
+  <div class="container container-sm">
+    <div class="text-center" style="margin-bottom:40px">
+      <div class="eyebrow" style="justify-content:center">Common Questions</div>
+      <h2 class="display-sm fade-up">Quick <span class="text-gradient">Answers</span></h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card fade-up" style="padding:24px">
+        <h3 style="font-size:15px;margin-bottom:8px;font-family:'Syne',sans-serif"><i class="fas fa-question-circle" style="color:var(--blue);margin-right:8px"></i>Is the initial consultation really free?</h3>
+        <p class="body-sm">Yes — all initial discovery calls are completely free with no commitment. It's a chance for both of us to understand the project before any agreement.</p>
+      </div>
+      <div class="card fade-up delay-1" style="padding:24px">
+        <h3 style="font-size:15px;margin-bottom:8px;font-family:'Syne',sans-serif"><i class="fas fa-tag" style="color:var(--cyan);margin-right:8px"></i>How are projects priced?</h3>
+        <p class="body-sm">After the discovery call I provide a clear, fixed-price proposal. No hourly billing surprises — you know the total cost before you commit to anything.</p>
+      </div>
+      <div class="card fade-up delay-2" style="padding:24px">
+        <h3 style="font-size:15px;margin-bottom:8px;font-family:'Syne',sans-serif"><i class="fas fa-globe" style="color:var(--violet);margin-right:8px"></i>Do you work remotely?</h3>
+        <p class="body-sm">Yes — I work with clients nationwide, fully remote. For CMMC engagements where on-site work is required, travel can be arranged and accommodated.</p>
+      </div>
+      <div class="card fade-up delay-1" style="padding:24px">
+        <h3 style="font-size:15px;margin-bottom:8px;font-family:'Syne',sans-serif"><i class="fas fa-shield-halved" style="color:var(--gold);margin-right:8px"></i>How long does CMMC Level 2 take?</h3>
+        <p class="body-sm">Typically 6–18 months depending on your current security posture and organizational complexity. I help you understand your realistic timeline early in the process so you can plan accordingly.</p>
+      </div>
+      <div class="card fade-up delay-2" style="padding:24px">
+        <h3 style="font-size:15px;margin-bottom:8px;font-family:'Syne',sans-serif"><i class="fas fa-sync" style="color:var(--green);margin-right:8px"></i>Do you offer ongoing support after delivery?</h3>
+        <p class="body-sm">Absolutely. I offer maintenance retainers, ongoing development, and continued CMMC support to keep you current as requirements evolve and your needs change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-glow-1"></div><div class="cta-glow-2"></div>
+  <div class="container">
+    <h2>No Project Too Complex.<br>No Question Too Basic.</h2>
+    <p>Whatever stage you're at — from vague idea to well-defined project — I'm ready to help.</p>
+    <a href="#booking" class="btn btn-white btn-xl"><i class="fas fa-arrow-up"></i> Book Your Free Call Above</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <a href="index.html" class="nav-logo"><div class="nav-logo-mark">RTI</div><div class="nav-logo-text"><span class="name">Rojas Technical Innovations</span><span class="tagline">Premier · Quality · Innovation</span></div></a>
+      <p class="footer-desc">Premier technology consulting, custom web development, and CMMC cybersecurity services.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+        <a href="mailto:contact@rojastechinnov.com" class="social-btn"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div><div class="footer-col-title">Services</div><div class="footer-col-links"><a href="services.html">Web Development</a><a href="services.html#cmmc">CMMC Consulting</a><a href="services.html">Python Automation</a><a href="services.html">PowerShell</a><a href="services.html">Cybersecurity</a></div></div>
+    <div><div class="footer-col-title">Company</div><div class="footer-col-links"><a href="about.html">About Jessica</a><a href="contact.html">Contact</a><a href="contact.html#booking">Book Consultation</a><a href="admin.html">Admin Portal</a></div></div>
+    <div><div class="footer-col-title">Contact</div><div class="footer-col-links"><a href="mailto:contact@rojastechinnov.com"><i class="fas fa-envelope" style="color:var(--cyan);width:14px"></i> contact@rojastechinnov.com</a><a href="tel:+15550000000"><i class="fas fa-phone" style="color:var(--cyan);width:14px"></i> (555) 000-0000</a></div></div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Rojas Technical Innovations. All rights reserved.</p>
+    <p>Engineered with <span>precision</span> for innovation</p>
+  </div>
+</footer>
+
+<script src="js/animations.js"></script>
+<script src="js/forms.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Pre-fill service from URL param
+  const p = new URLSearchParams(window.location.search);
+  const svc = p.get('service');
+  if (svc) {
+    const sel = document.getElementById('service');
+    if (sel) for (let o of sel.options) { if (o.value.toLowerCase().includes(svc.toLowerCase())) { sel.value = o.value; break; } }
+  }
+  // Date min
+  const d = document.getElementById('bookingDate');
+  if (d) d.min = new Date().toISOString().split('T')[0];
+});
+</script>
+</body>
+</html>

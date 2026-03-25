@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Rojas Technical Innovations</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+<!-- ═══ LOGIN ═══ -->
+<div class="admin-login-wrap" id="adminLogin">
+  <!-- Orbs -->
+  <div style="position:absolute;width:500px;height:500px;border-radius:50%;filter:blur(80px);background:radial-gradient(circle,rgba(79,122,255,0.12) 0%,transparent 70%);top:-200px;right:-100px;pointer-events:none"></div>
+  <div style="position:absolute;width:350px;height:350px;border-radius:50%;filter:blur(80px);background:radial-gradient(circle,rgba(0,212,255,0.08) 0%,transparent 70%);bottom:-100px;left:-100px;pointer-events:none"></div>
+
+  <div class="login-card">
+    <div class="login-icon"><i class="fas fa-shield-halved"></i></div>
+    <h2 style="font-size:22px;margin-bottom:6px">Admin Portal</h2>
+    <p class="body-sm" style="margin-bottom:32px">Rojas Technical Innovations — secure access only</p>
+
+    <form id="loginForm" style="text-align:left">
+      <div class="form-group">
+        <label>Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="adminPass" placeholder="Enter admin password" required autocomplete="current-password" />
+          <button type="button" class="show-pass-btn" onclick="togglePass()"><i class="fas fa-eye" id="eyeIcon"></i></button>
+        </div>
+      </div>
+      <div id="loginError" class="login-error"><i class="fas fa-exclamation-circle" style="margin-right:6px"></i>Incorrect password. Please try again.</div>
+      <button type="submit" class="btn btn-primary w-full" style="justify-content:center;margin-top:12px"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+    </form>
+
+    <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;align-items:center">
+      <button class="btn-theme" id="themeToggle" style="width:36px;height:36px;font-size:14px"><i class="fas fa-moon"></i></button>
+      <a href="index.html" style="font-size:13px;color:var(--text-3)"><i class="fas fa-arrow-left" style="margin-right:4px"></i>Back to Site</a>
+    </div>
+    <p style="margin-top:20px;font-size:11px;color:var(--text-3);font-family:'Space Mono',monospace">Default: <code style="background:rgba(255,255,255,0.06);padding:2px 8px;border-radius:4px;border:1px solid var(--glass-border)">RTI2024admin</code></p>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD ═══ -->
+<div id="adminDashboard" style="display:none;min-height:100vh">
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-blur"></div>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">RTI</div>
+        <div class="nav-logo-text">
+          <span class="name">Admin Portal</span>
+          <span class="tagline">Rojas Technical Innovations</span>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--grad-brand);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#fff">JR</div>
+        <div>
+          <strong style="font-family:'Syne',sans-serif;font-size:13px;display:block">Jessica Rojas</strong>
+          <span style="font-size:11px;color:var(--text-3);font-family:'Space Mono',monospace">Administrator</span>
+        </div>
+        <span class="badge badge-green" style="margin-left:4px"><i class="fas fa-circle" style="font-size:8px"></i> Active</span>
+      </div>
+      <div class="nav-right">
+        <button class="btn-theme" id="themeToggle2"><i class="fas fa-moon"></i></button>
+        <a href="index.html" class="btn btn-ghost btn-sm"><i class="fas fa-globe"></i> View Site</a>
+        <button id="logoutBtn" class="btn btn-sm" style="background:rgba(248,113,113,0.08);color:#F87171;border:1px solid rgba(248,113,113,0.2)"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <div style="max-width:1280px;margin:0 auto;padding:calc(var(--nav-h) + 32px) 32px 64px">
+
+    <!-- Header -->
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:32px">
+      <div>
+        <h1 style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:4px">Dashboard</h1>
+        <p class="body-sm" id="dashDate"></p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="seedBtn" class="btn btn-ghost btn-sm"><i class="fas fa-database"></i> Load Demo Data</button>
+        <button id="exportBtn" class="btn btn-ghost btn-sm"><i class="fas fa-download"></i> Export CSV</button>
+        <button id="clearBtn" class="btn btn-sm" style="background:rgba(248,113,113,0.08);color:#F87171;border:1px solid rgba(248,113,113,0.2)"><i class="fas fa-trash"></i> Clear All</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px" id="statsGrid">
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon" style="background:var(--grad-brand)"><i class="fas fa-inbox"></i></div>
+        <div><span class="admin-stat-value" id="statTotal">0</span><div class="admin-stat-label">Total Submissions</div></div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon" style="background:var(--grad-gold)"><i class="fas fa-calendar-check"></i></div>
+        <div><span class="admin-stat-value" id="statBookings">0</span><div class="admin-stat-label">Consultations</div></div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon" style="background:linear-gradient(135deg,#0891b2,#06b6d4)"><i class="fas fa-envelope"></i></div>
+        <div><span class="admin-stat-value" id="statContacts">0</span><div class="admin-stat-label">Messages</div></div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon" style="background:linear-gradient(135deg,#dc2626,#ef4444)"><i class="fas fa-bell"></i></div>
+        <div><span class="admin-stat-value" id="statPending">0</span><div class="admin-stat-label">Needs Review</div></div>
+      </div>
+    </div>
+
+    <!-- Content Grid -->
+    <div style="display:grid;grid-template-columns:1fr 310px;gap:24px;align-items:start" id="dashGrid">
+
+      <!-- Tables -->
+      <div>
+        <div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:20px;flex-wrap:wrap">
+          <button class="admin-tab active" data-tab="tabAll">All Submissions</button>
+          <button class="admin-tab" data-tab="tabBookings">Consultations</button>
+          <button class="admin-tab" data-tab="tabContacts">Messages</button>
+          <button class="admin-tab" data-tab="tabLabor" style="display:flex;align-items:center;gap:6px">
+            <i class="fas fa-clock" style="font-size:11px"></i> Labor Tracker
+            <span id="laborTabBadge" class="badge badge-blue" style="font-size:10px;padding:1px 6px;min-width:0"></span>
+          </button>
+        </div>
+        <div id="tabAll"      class="admin-tab-content active"><div id="allTable"></div></div>
+        <div id="tabBookings" class="admin-tab-content"><div id="bookingsTable"></div></div>
+        <div id="tabContacts" class="admin-tab-content"><div id="contactsTable"></div></div>
+
+        <!-- ═══ LABOR TRACKER TAB ═══ -->
+        <div id="tabLabor" class="admin-tab-content">
+
+          <!-- Log / Edit Form Panel -->
+          <div class="labor-panel" style="margin-bottom:20px">
+            <button class="labor-panel-toggle" id="laborFormToggle">
+              <span style="display:flex;align-items:center;gap:10px">
+                <i class="fas fa-plus-circle" style="color:var(--cyan)"></i>
+                <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px">Log Work Entry</span>
+                <span class="caption" id="laborFormSubtitle" style="opacity:0.6">— track time & charges for a client</span>
+              </span>
+              <i class="fas fa-chevron-down" id="laborFormChevron" style="color:var(--text-3);transition:transform 0.3s"></i>
+            </button>
+
+            <div class="labor-panel-body" id="laborFormPanel">
+              <form id="laborForm" autocomplete="off">
+                <input type="hidden" id="laborHiddenType" value="hourly" />
+                <datalist id="clientDatalist"></datalist>
+
+                <!-- Row 1: Client + Project -->
+                <div class="labor-form-row">
+                  <div class="form-group">
+                    <label class="form-label"><i class="fas fa-user" style="color:var(--blue);margin-right:6px"></i>Client Name</label>
+                    <input type="text" id="laborClient" class="form-input" placeholder="e.g. Acme Defense Corp" list="clientDatalist" required />
+                  </div>
+                  <div class="form-group" style="flex:2">
+                    <label class="form-label"><i class="fas fa-briefcase" style="color:var(--blue);margin-right:6px"></i>Work / Project Description</label>
+                    <input type="text" id="laborProject" class="form-input" placeholder="e.g. CMMC gap assessment — Phase 1 documentation review" required />
+                  </div>
+                  <div class="form-group" style="flex:0 0 160px">
+                    <label class="form-label"><i class="fas fa-calendar" style="color:var(--blue);margin-right:6px"></i>Date</label>
+                    <input type="date" id="laborDate" class="form-input" required />
+                  </div>
+                </div>
+
+                <!-- Row 2: Billing type + amounts -->
+                <div class="labor-form-row" style="align-items:flex-start">
+                  <div class="form-group" style="flex:0 0 auto">
+                    <label class="form-label">Billing Type</label>
+                    <div class="billing-toggle">
+                      <button type="button" class="billing-toggle-btn active" data-type="hourly"><i class="fas fa-hourglass-half"></i> Hourly</button>
+                      <button type="button" class="billing-toggle-btn" data-type="flat"><i class="fas fa-tag"></i> Flat Fee</button>
+                    </div>
+                  </div>
+
+                  <!-- Hourly fields -->
+                  <div id="hourlyFields" style="display:flex;gap:16px;flex:1">
+                    <div class="form-group" style="flex:1">
+                      <label class="form-label"><i class="fas fa-hourglass" style="color:var(--cyan);margin-right:6px"></i>Hours Worked</label>
+                      <input type="number" id="laborHours" class="form-input" placeholder="e.g. 3.5" min="0.25" step="0.25" />
+                    </div>
+                    <div class="form-group" style="flex:1">
+                      <label class="form-label"><i class="fas fa-dollar-sign" style="color:var(--cyan);margin-right:6px"></i>Hourly Rate ($)</label>
+                      <input type="number" id="laborRate" class="form-input" placeholder="e.g. 150" min="0" step="1" />
+                    </div>
+                  </div>
+
+                  <!-- Flat fee field -->
+                  <div id="flatFields" style="display:none;flex:1">
+                    <div class="form-group">
+                      <label class="form-label"><i class="fas fa-dollar-sign" style="color:var(--gold);margin-right:6px"></i>Flat Fee Amount ($)</label>
+                      <input type="number" id="laborFlat" class="form-input" placeholder="e.g. 500" min="0" step="0.01" />
+                    </div>
+                  </div>
+
+                  <!-- Live total -->
+                  <div class="labor-total-preview">
+                    <div class="labor-total-label">Calculated Total</div>
+                    <div class="labor-total-value" id="laborCalcTotal">$0.00</div>
+                  </div>
+                </div>
+
+                <!-- Row 3: Notes -->
+                <div class="form-group">
+                  <label class="form-label"><i class="fas fa-sticky-note" style="color:var(--blue);margin-right:6px"></i>Notes <span style="color:var(--text-3);font-weight:400">(optional)</span></label>
+                  <textarea id="laborNotes" class="form-input" rows="3" placeholder="Additional context, deliverables, scope notes, or anything to remember about this work session…" style="resize:vertical;min-height:80px"></textarea>
+                </div>
+
+                <!-- Actions -->
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                  <button type="submit" id="laborSubmitBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Log Work Entry</button>
+                  <button type="button" id="laborCancelBtn" class="btn btn-ghost btn-sm" style="display:none">Cancel Edit</button>
+                  <span style="flex:1"></span>
+                  <span class="caption" style="font-family:'Space Mono',monospace">Status defaults to <strong>Draft</strong> — advance to Billed → Paid from the table</span>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Labor Stats Row -->
+          <div class="labor-stats-row">
+            <div class="labor-stat-item">
+              <div class="labor-stat-icon" style="color:var(--blue)"><i class="fas fa-list-check"></i></div>
+              <div>
+                <div class="labor-stat-val" id="laborStatEntries">0</div>
+                <div class="labor-stat-lbl">Total Entries</div>
+              </div>
+            </div>
+            <div class="labor-stat-item">
+              <div class="labor-stat-icon" style="color:var(--cyan)"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="labor-stat-val" id="laborStatHours">0h</div>
+                <div class="labor-stat-lbl">Hours Logged</div>
+              </div>
+            </div>
+            <div class="labor-stat-item">
+              <div class="labor-stat-icon" style="color:var(--gold)"><i class="fas fa-coins"></i></div>
+              <div>
+                <div class="labor-stat-val" id="laborStatRevenue">$0.00</div>
+                <div class="labor-stat-lbl">Total Revenue</div>
+              </div>
+            </div>
+            <div class="labor-stat-item">
+              <div class="labor-stat-icon" style="color:#22c55e"><i class="fas fa-circle-check"></i></div>
+              <div>
+                <div class="labor-stat-val" id="laborStatPaid">$0.00</div>
+                <div class="labor-stat-lbl">Collected / Paid</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter + Actions Bar -->
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+            <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px">
+              <i class="fas fa-filter" style="color:var(--text-3);font-size:12px"></i>
+              <select id="laborFilterClient" class="form-input" style="height:36px;padding:0 10px;font-size:13px;flex:1">
+                <option value="">All Clients</option>
+              </select>
+              <select id="laborFilterStatus" class="form-input" style="height:36px;padding:0 10px;font-size:13px">
+                <option value="">All Statuses</option>
+                <option value="draft">Draft</option>
+                <option value="billed">Billed</option>
+                <option value="paid">Paid</option>
+              </select>
+            </div>
+            <button id="exportLaborBtn" class="btn btn-ghost btn-sm"><i class="fas fa-download"></i> Export Labor CSV</button>
+            <button id="clearLaborBtn" class="btn btn-sm" style="background:rgba(248,113,113,0.08);color:#F87171;border:1px solid rgba(248,113,113,0.2)"><i class="fas fa-trash"></i> Clear All</button>
+          </div>
+
+          <!-- Labor Table -->
+          <div id="laborTable"></div>
+
+        </div><!-- /tabLabor -->
+
+      </div>
+
+      <!-- Sidebar -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+
+        <!-- Calendar -->
+        <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-xl);padding:24px">
+          <h3 style="font-size:14px;font-family:'Syne',sans-serif;margin-bottom:4px"><i class="fas fa-calendar" style="color:var(--blue);margin-right:8px"></i>Booking Calendar</h3>
+          <p class="caption" style="margin-bottom:16px">Highlighted = has booking</p>
+          <div class="calendar-nav-row">
+            <button class="cal-nav-btn" onclick="RTI.calendar.prev()"><i class="fas fa-chevron-left"></i></button>
+            <strong style="font-family:'Syne',sans-serif;font-size:14px" id="calLabel">—</strong>
+            <button class="cal-nav-btn" onclick="RTI.calendar.next()"><i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div class="calendar-grid" id="calGrid">
+            <div class="cal-header">Su</div><div class="cal-header">Mo</div><div class="cal-header">Tu</div>
+            <div class="cal-header">We</div><div class="cal-header">Th</div><div class="cal-header">Fr</div><div class="cal-header">Sa</div>
+          </div>
+          <div id="calBookings" style="margin-top:14px"></div>
+        </div>
+
+        <!-- Quick links -->
+        <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r-xl);padding:20px">
+          <h3 style="font-size:13px;font-family:'Syne',sans-serif;margin-bottom:14px;font-weight:700">Quick Links</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a href="index.html"    class="btn btn-ghost btn-sm" style="justify-content:center"><i class="fas fa-home"></i> Homepage</a>
+            <a href="services.html" class="btn btn-ghost btn-sm" style="justify-content:center"><i class="fas fa-layer-group"></i> Services</a>
+            <a href="contact.html"  class="btn btn-ghost btn-sm" style="justify-content:center"><i class="fas fa-envelope"></i> Contact Page</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePass() {
+  const inp = document.getElementById('adminPass');
+  const ico = document.getElementById('eyeIcon');
+  if (inp.type === 'password') { inp.type = 'text'; ico.className = 'fas fa-eye-slash'; }
+  else { inp.type = 'password'; ico.className = 'fas fa-eye'; }
+}
+
+// Sync second theme button
+document.addEventListener('DOMContentLoaded', function() {
+  const btn2 = document.getElementById('themeToggle2');
+  if (btn2) btn2.addEventListener('click', () => window.RTI && RTI.toggleTheme && RTI.toggleTheme());
+
+  // Show cancel button only when editing a labor entry
+  setInterval(function() {
+    const submitBtn = document.getElementById('laborSubmitBtn');
+    const cancelBtn = document.getElementById('laborCancelBtn');
+    if (submitBtn && cancelBtn) cancelBtn.style.display = submitBtn.classList.contains('editing') ? 'inline-flex' : 'none';
+  }, 300);
+
+  // Dashboard date
+  const dd = document.getElementById('dashDate');
+  if (dd) dd.textContent = new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  // Responsive
+  function checkGrid() {
+    const g = document.getElementById('dashGrid');
+    if (g) g.style.gridTemplateColumns = window.innerWidth < 1024 ? '1fr' : '1fr 310px';
+    const s = document.getElementById('statsGrid');
+    if (s) s.style.gridTemplateColumns = window.innerWidth < 600 ? '1fr 1fr' : window.innerWidth < 900 ? '1fr 1fr' : 'repeat(4,1fr)';
+  }
+  checkGrid();
+  window.addEventListener('resize', checkGrid);
+});
+
+// Calendar
+(function() {
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  let cur = new Date();
+
+  function getBookingDates() {
+    return JSON.parse(localStorage.getItem('rti_submissions') || '[]')
+      .filter(s => s.type === 'booking' && s.preferredDate)
+      .map(s => s.preferredDate);
+  }
+
+  function render() {
+    const y = cur.getFullYear(), m = cur.getMonth();
+    const el = document.getElementById('calLabel');
+    if (el) el.textContent = `${MONTHS[m]} ${y}`;
+    const grid = document.getElementById('calGrid');
+    if (!grid) return;
+
+    const heads = Array.from(grid.querySelectorAll('.cal-header'));
+    grid.innerHTML = '';
+    heads.forEach(h => grid.appendChild(h));
+
+    const bookDates  = getBookingDates();
+    const today      = new Date();
+    const firstDay   = new Date(y, m, 1).getDay();
+    const daysInMonth= new Date(y, m + 1, 0).getDate();
+    const prevDays   = new Date(y, m, 0).getDate();
+
+    for (let i = firstDay - 1; i >= 0; i--) {
+      const d = document.createElement('div');
+      d.className = 'cal-day other-month';
+      d.textContent = prevDays - i;
+      grid.appendChild(d);
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const div = document.createElement('div');
+      div.className = 'cal-day';
+      const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      if (d === today.getDate() && m === today.getMonth() && y === today.getFullYear()) div.classList.add('today');
+      if (bookDates.includes(ds)) { div.classList.add('has-booking'); div.title = 'Booking on this date'; }
+      div.textContent = d;
+      grid.appendChild(div);
+    }
+    const total = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+    for (let i = 1; i <= total - firstDay - daysInMonth; i++) {
+      const d = document.createElement('div');
+      d.className = 'cal-day other-month';
+      d.textContent = i;
+      grid.appendChild(d);
+    }
+
+    // Bookings list
+    const list = document.getElementById('calBookings');
+    if (!list) return;
+    const subs = JSON.parse(localStorage.getItem('rti_submissions') || '[]')
+      .filter(s => s.type === 'booking' && s.preferredDate)
+      .filter(s => { const d = new Date(s.preferredDate+'T00:00:00'); return d.getMonth() === m && d.getFullYear() === y; })
+      .sort((a,b) => a.preferredDate.localeCompare(b.preferredDate));
+    if (!subs.length) { list.innerHTML = `<p class="caption" style="text-align:center">No bookings this month</p>`; return; }
+    list.innerHTML = subs.map(b => `
+      <div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div style="text-align:center;flex-shrink:0;min-width:32px">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:var(--blue);line-height:1">${new Date(b.preferredDate+'T00:00:00').getDate()}</div>
+          <div style="font-size:9px;color:var(--text-3);font-family:'Space Mono',monospace">${MONTHS[new Date(b.preferredDate+'T00:00:00').getMonth()].slice(0,3)}</div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;font-weight:700;font-family:'Syne',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${b.name}</div>
+          <div class="caption">${b.preferredTime || '—'}</div>
+        </div>
+        <span class="status-pill status-${b.status}" style="font-size:9px">${b.status}</span>
+      </div>`).join('');
+  }
+
+  window.RTI = window.RTI || {};
+  window.RTI.calendar = { prev() { cur.setMonth(cur.getMonth()-1); render(); }, next() { cur.setMonth(cur.getMonth()+1); render(); }, render };
+
+  document.addEventListener('DOMContentLoaded', render);
+  setInterval(() => { if (document.getElementById('adminDashboard')?.style.display !== 'none') render(); }, 4000);
+})();
+</script>
+
+<script src="js/animations.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
